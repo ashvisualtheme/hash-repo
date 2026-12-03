@@ -1,0 +1,12 @@
+{
+  "version.xml": "84c1760ec7d47027e57d669d8df8a699b44003be85ba3a7e36fa98ead2a1e7b9",
+  "templates/doi_summary.tpl": "a36f90d34cbf1d941e3a40551217244d51d8c2ecb4695fa41592d3231a40d59b",
+  "locale/pt_BR/locale.po": "be7ea5778337f1361f683d92ad829e1b0314bd688fe95cb95961d35485d30810",
+  "locale/en/locale.po": "ea5466abca88c453490d08e524ce96131b601a63f148a0869dc0149427df35f6",
+  "styles/doi.css": "cbf5a8087a1fcc537c3c5b804be3a66abda42421032d80fc11c21d14b862a267",
+  "LICENSE": "9aa8d332c8795a96b35beb8942d217e733cedfab67bf48d86736d552dd06aa32",
+  "js/doiInSummary.js": "4e3e3d2c82b46cfe8a24cddd015a1713c4272953218aa596b00bf0d1d02bca8a",
+  "README.md": "9845c7523b1b7934cdfd3128f4bc6a71a390c9b5dc50f74a09e1995ae4cfa0c1",
+  "index.php": "73850ffe7d9ad972dd24cc92d2e61b52b9fea00aa3d05eda9b48c6e416e7482c",
+  "DoiInSummaryPlugin.php": "744b6f7f244ed00acf6901d97f9f60e902e8f39ad70f23334ae25cc2a606ed5b"
+}

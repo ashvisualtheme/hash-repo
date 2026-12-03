@@ -1,0 +1,13 @@
+{
+  "index.php": "922786201bee57c29bffc2ac5d3577f9fc088feaa0aa70b5ffeb688c42e49ff9",
+  "README.md": "e365884ef270e0dd01ee2a3da36f38effc273e310f7c155891c815cdf124f703",
+  "LICENSE": "9aa8d332c8795a96b35beb8942d217e733cedfab67bf48d86736d552dd06aa32",
+  "templates/doi_summary.tpl": "bdaa7a3144c21e7b7c5514e73162cb49923aa2f0ff7d231253dac98e9bb2a9f9",
+  "ObsoleteVersionMigration.inc.php": "404d0f60723f10d473f768c6cac0be6b2b898af1eff2212482265648a7f9be73",
+  "styles/doi.css": "e85e40bf06e9880d3d8749e6f0d675508cf1f62da5fa57db00dc74e63a017e55",
+  "DoiInSummaryPlugin.inc.php": "f50c10d1d59fb419c85e195d9c8dd6e3c1ab34915afe9d30937fbef862db0308",
+  "upgrade.xml": "815d99f75bb02fea5c0b3d615c38cb571fc636a9ab11c004b92c55a9c022b688",
+  "locale/pt_BR/locale.po": "be7ea5778337f1361f683d92ad829e1b0314bd688fe95cb95961d35485d30810",
+  "locale/en_US/locale.po": "ea5466abca88c453490d08e524ce96131b601a63f148a0869dc0149427df35f6",
+  "version.xml": "33f4c9b672f3c767380f90e957338293501d84ac7b1ab06690f978104a66746c"
+}
