@@ -467,7 +467,7 @@
   "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Axis.php": "e895a761921096df5f1e7bdace8da216a038dc037b92cd69436475dd683e8d76",
   "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/PlotArea.php": "cfb3ff9aecd651eafe519e5c86e392f20d947e1106379aa308b777d6c6e5bd87",
   "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/DataSeries.php": "10eed859d74a94aefdc331ff065eb6b576f3bfdeef8f767da8659764a0d77b3e",
-  "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer/PHP": "094f197e6e6915d93cb576b4dfe197bcd1457612a29805ef0efacf3736a9ad9e",
+  "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer/PHP Charting Libraries.txt": "094f197e6e6915d93cb576b4dfe197bcd1457612a29805ef0efacf3736a9ad9e",
   "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer/JpGraph.php": "cd76c57b3434a91e7499b448615361e51b6164bb2d927df8c76561bc12e72fb9",
   "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer/IRenderer.php": "a744762f6737f22e66e1ac05212d2d62b22750cd9562255694fbc3b2508db6a3",
   "vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer/MtJpGraphRenderer.php": "c9168b8012d43f857947f1502965cf6d025e76a79929b27999e22062c6ed5018",
