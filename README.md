@@ -101,6 +101,8 @@ The two helper scripts under `tools/` can also be run on their own:
 ```bash
 # Resolve the gallery feed into a manifest of releases
 python3 tools/build_manifest.py --plugins-xml plugins.xml --output manifest.jsonl --application ojs2
+# Gallery releases for plugins already shipped in core/ojs-*.json are skipped by default.
+# Pass --include-bundled to keep them (not recommended for OJS built-ins).
 
 # Download and hash the releases listed in the manifest
 python3 tools/generate_hashes.py --manifest manifest.jsonl --output-dir ojs/plugins --jobs 8

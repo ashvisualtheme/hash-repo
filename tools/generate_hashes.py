@@ -26,6 +26,8 @@ import sys
 import tarfile
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+
+from build_manifest import APPLICATION_FOLDER, load_bundled_plugin_index, release_is_bundled
 from io import BytesIO
 
 
@@ -172,9 +174,31 @@ def main():
     parser.add_argument('--dry-run', action='store_true', help='Download and hash, but do not write files')
     parser.add_argument('--jobs', type=int, default=8, help='Parallel downloads')
     parser.add_argument('--report', help='Write a JSON summary to this path')
+    parser.add_argument('--application', choices=('ojs2', 'omp', 'ops'),
+                        help='Gallery application (enables bundled-plugin skip)')
+    parser.add_argument('--core-dir', default=None,
+                        help='Path to <app>/core for bundled detection')
+    parser.add_argument('--include-bundled', action='store_true',
+                        help='Generate baselines even for plugins shipped in core releases')
     args = parser.parse_args()
 
     rows = load_manifest(args.manifest)
+    if args.application and not args.include_bundled:
+        app_folder = APPLICATION_FOLDER[args.application]
+        core_dir = args.core_dir or os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            app_folder,
+            'core',
+        )
+        bundled_index = load_bundled_plugin_index(core_dir, app_folder)
+        if bundled_index:
+            before = len(rows)
+            rows = [row for row in rows if not release_is_bundled(row, bundled_index)]
+            skipped = before - len(rows)
+            if skipped:
+                sys.stderr.write(
+                    'generate_hashes: skipped %d bundled release(s)\n' % skipped
+                )
     if args.only:
         wanted = set(args.only)
         rows = [row for row in rows if '%s-%s' % (row['product'], row['gallery_version']) in wanted]

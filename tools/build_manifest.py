@@ -19,7 +19,9 @@ Usage:
 """
 
 import argparse
+import glob
 import json
+import os
 import re
 import sys
 import tarfile
@@ -202,6 +204,42 @@ def download(url, timeout=60):
         return response.read()
 
 
+def load_bundled_plugin_index(core_dir, app_prefix):
+    """Set of (category, directory) shipped inside official core releases.
+
+    The File Integrity scanner validates these paths from core/<app>-*.json, so
+    per-plugin baselines would be redundant and often differ from gallery tarballs.
+    """
+    bundled = set()
+    if not core_dir or not os.path.isdir(core_dir):
+        return bundled
+    pattern = os.path.join(core_dir, '%s-*.json' % app_prefix)
+    for path in glob.glob(pattern):
+        try:
+            with open(path, encoding='utf-8') as handle:
+                data = json.load(handle)
+        except (OSError, json.JSONDecodeError):
+            continue
+        for file_path in data:
+            if not file_path.startswith('plugins/'):
+                continue
+            parts = file_path.split('/')
+            if len(parts) >= 4:
+                bundled.add((parts[1], parts[2]))
+    return bundled
+
+
+def release_is_bundled(row, bundled_index):
+    """True if this gallery product is already covered by a core baseline."""
+    if not bundled_index:
+        return False
+    product = row['product']
+    for category in row.get('categories') or [row.get('gallery_category')]:
+        if category and (category, product) in bundled_index:
+            return True
+    return False
+
+
 def build_release(release_entry):
     """Resolve one release into its manifest row."""
     product = release_entry['product']
@@ -274,6 +312,16 @@ def main():
     parser.add_argument('--skip-download', action='store_true',
                         help='Do not resolve version.xml; the gallery version is then the only candidate name')
     parser.add_argument('--jobs', type=int, default=16, help='Parallel downloads')
+    parser.add_argument(
+        '--core-dir',
+        default=None,
+        help='Path to <app>/core (default: <repo>/<app>/core when --application is set)',
+    )
+    parser.add_argument(
+        '--include-bundled',
+        action='store_true',
+        help='Keep gallery releases whose product ships inside official core baselines',
+    )
     args = parser.parse_args()
 
     with open(args.plugins_xml, 'rb') as handle:
@@ -281,6 +329,21 @@ def main():
 
     if args.application:
         releases = [r for r in releases if args.application in r['applications']]
+
+    bundled_index = set()
+    if args.application and not args.include_bundled:
+        app_folder = APPLICATION_FOLDER[args.application]
+        core_dir = args.core_dir or os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            app_folder,
+            'core',
+        )
+        bundled_index = load_bundled_plugin_index(core_dir, app_folder)
+        if bundled_index:
+            sys.stderr.write(
+                'manifest: bundled index from %s (%d plugin dirs)\n'
+                % (core_dir, len(bundled_index))
+            )
 
     if args.skip_download:
         rows = []
@@ -303,6 +366,16 @@ def main():
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             rows = list(pool.map(build_release, releases))
 
+    skipped_bundled = 0
+    if bundled_index:
+        kept = []
+        for row in rows:
+            if release_is_bundled(row, bundled_index):
+                skipped_bundled += 1
+                continue
+            kept.append(row)
+        rows = kept
+
     ambiguous = resolve_ownership(rows)
 
     with open(args.output, 'w', encoding='utf-8') as handle:
@@ -310,7 +383,10 @@ def main():
             handle.write(json.dumps(row, sort_keys=True) + '\n')
 
     failed = [row for row in rows if row['status'] != 'ok']
-    sys.stderr.write('manifest: %d releases, %d unresolved\n' % (len(rows), len(failed)))
+    sys.stderr.write(
+        'manifest: %d releases, %d skipped bundled, %d unresolved\n'
+        % (len(rows), skipped_bundled, len(failed))
+    )
     for row in failed:
         sys.stderr.write('  %s %s: %s\n' % (row['product'], row['gallery_version'], row['status']))
     if ambiguous:

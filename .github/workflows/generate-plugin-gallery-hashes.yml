@@ -169,6 +169,7 @@ jobs:
             --manifest "$BATCH" \
             --output-dir "generated" \
             --existing-dir "${{ inputs.application == 'ojs2' && 'ojs' || inputs.application }}/plugins" \
+            --application "${{ inputs.application }}" \
             --report "report.json" \
             --jobs 8 \
             ${{ inputs.overwrite && '--force' || '' }}
