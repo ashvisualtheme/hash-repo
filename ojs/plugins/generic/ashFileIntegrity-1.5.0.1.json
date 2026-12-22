@@ -1,0 +1,14 @@
+{
+  "locale/en/locale.po": "de2fa5eb0374eb3d2d3251600bd46028cad76d242e8a3f142f006100a7d37c62",
+  "locale/id/locale.po": "f67ed7e1a9228913e56e2aa9cb85c1a493122e231259556f0b22b7d881d88c2f",
+  "README.md": "6b48a446cd8cd1aea10abcb61016585a8287e4af8860690e0c438e027c7b7dc8",
+  "CHANGELOG.MD": "2ef5e7f42bcbe1788817d7790e186b2029480588d414a7f345e96daf278cde9b",
+  "AshFileIntegrityPlugin.php": "68f6604fae797803db54d258889006210aa1d790c26f6f56d471ee448d138e33",
+  "version.xml": "ebe8d1bd63bfacc44936da6e18ad36a20cadf3fa46bdf527f8c92ebcae85fa6f",
+  "classes/AshFileIntegrityScanScheduledTask.php": "6cd7f8362f445a97e5e080c80aa18ab1a1561e778788efcc4aeefaf25bfd34ac",
+  "classes/AshFileIntegritySettingsForm.php": "c245b15f787c1121cd357db53e40cf1a9ee36faf3153df4dd7c8eb1ae4b510ac",
+  "classes/RunFileIntegrityScanCommand.php": "a6b2f60de96bd89a4364ce5e93403f2c41daa8d46b60284bcb3b773f8c4ffe5d",
+  "AshFileIntegrityHandler.php": "2f2a185ef1c581254fcf9d6866ebb23e31f9ea75c464fba34eec8287b580953a",
+  "templates/settings.tpl": "20336ecc7c7d50e1cea40614f408706f8c4986e4cadf660df919e9fdfd1d3d32",
+  "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+}
