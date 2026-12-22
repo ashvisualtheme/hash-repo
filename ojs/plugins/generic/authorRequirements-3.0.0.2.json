@@ -1,0 +1,17 @@
+{
+  "version.xml": "8762f398a84b49ae36c3b494b36c62e6e0085bfe8ca6a8c8238bb7df103ec76b",
+  "templates/authorFormEmail.tpl": "9159311e3e23538c405c0342b3cdcb65c0187acff9554a4322c6447f01845308",
+  "templates/settingsForm.tpl": "f8f231f47b2471b11d35d97ced890a842f45577b7ac6833aa4824916e7fbf084",
+  "locale/it/locale.po": "d2c9ab13d5d236cada98c1d1bcf12d6a96db1ef6400d7c8d876943b250cbcb6c",
+  "locale/fr/locale.po": "229b02990f768326933a11fce2a0bb67b75fc8fbea816a3fcaa180d5d7ea2a63",
+  "locale/de/locale.po": "5c00e772d78f1f1c79735c1fed1e3b0cfb573b783445e173157c1ec694b28aa0",
+  "locale/en/locale.po": "850b28860731870ab1a1266ffc18c98afe8ceb65e5d4ec28423b1e08a51f0729",
+  "classes/migration/AuthorRequirementsSchemaMigration.php": "e3a66aac099ffe2e7394057cd748e54d5dbd0cbb4172e527cd37b7c2f2169298",
+  "install.xml": "4a4fa219e413cc3db6a932330c29250ead29599edc6d55d32e875f3ebc81e5a0",
+  "LICENSE": "c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271",
+  "AuthorRequirementsPlugin.php": "4d814869f0b12e16d5162532f5405ddb61563f6018866828c50615f71ef8cce2",
+  "README.md": "a0e388de26b653f3de26e21ff0291d5a172f76a554ee82cb83ce3b0bfea3265d",
+  "upgrade.xml": "18210b18a6b2e902a5687970bc9a189f8d7543bd66520c57643c1d389d78e53d",
+  ".github/workflows/release.yml": "c7f329033908f084609780309aa423f26072444e0c5629979264dca95f9ca8f8",
+  "AuthorRequirementsSettingsForm.php": "b23ee59627ae4dc08487e86fbfaa827d1fa669efd55dd6ac99b8a3546aa8a59a"
+}
